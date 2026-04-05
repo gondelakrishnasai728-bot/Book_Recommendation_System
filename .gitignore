@@ -1,0 +1,133 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+.env
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Datasets, Archives, and Large Files
+*.xlsx
+*.csv
+*.tsv
+*.npy
+*.pkl
+*.pickle
+*.joblib
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Model Artifacts & NLP Data
+backend/model/
+backend/nltk_data/
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs / Editor Folders
+.vscode/
+.idea/
+.spyderproject
+.spyproject
+*.swp
+*.swo
+
+# Project specific logs & temp files
+*.log
+pip_out.txt
+backend_out.txt
+create_mock_data.py
+.gemini/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.nox/
+.tox/
+
+# Distribution / packaging
+dist/
+build/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Flask specific
+instance/
+.webassets-cache
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Databases
+*.sqlite
+*.db
+!Thumbs.db
+
+# More temp files
+*~
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# More env variants
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Documentation
+docs/_build/
+site/
+
+# Python: Poetry/Pipenv
+.venv/
+pip-wheel-metadata/
+.python-version
+.node-version
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

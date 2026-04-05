@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Recommendation Engine</title>
+    <!-- Use a modern Google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .session-bar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 28px;
+            background: rgba(10,15,30,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem; color: #94a3b8;
+        }
+        .session-bar .s-logo { font-weight: 800; font-size: 1.1rem; color: #f8fafc; }
+        .session-bar .s-logo span { color: #8b5cf6; }
+        .session-bar .s-right { display: flex; align-items: center; gap: 16px; }
+        .session-bar .s-user { color: #c4b5fd; font-weight: 600; }
+        .session-bar .s-logout {
+            background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3);
+            color: #c4b5fd; padding: 6px 14px; border-radius: 8px;
+            font-family: inherit; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+        .session-bar .s-logout:hover { background: rgba(139,92,246,0.3); }
+        /* Push content below session bar */
+        body { padding-top: 52px; }
+    </style>
+</head>
+<body>
+    <!-- Session Bar -->
+    <div class="session-bar">
+        <div class="s-logo">📚 Book<span>AI</span></div>
+        <div class="s-right">
+            <span class="s-user" id="session-username"></span>
+            <button class="s-logout" id="logout-btn">Sign Out</button>
+        </div>
+    </div>
+    <script>
+        // Show logged-in user / guard route
+        (function(){
+            const u = JSON.parse(sessionStorage.getItem('bookai_user') || 'null');
+            const el = document.getElementById('session-username');
+            if (u && el) el.textContent = '👋 ' + u.name;
+
+            // Show genre tags if available
+            if (u && u.genres && u.genres.length > 0) {
+                const bar = document.querySelector('.session-bar .s-right');
+                const tagsEl = document.createElement('div');
+                tagsEl.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;';
+                tagsEl.innerHTML = '<span style="font-size:0.8rem;color:#64748b;">Your genres:</span>'
+                    + u.genres.map(g =>
+                        `<span style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);
+                         color:#c4b5fd;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">${g}</span>`
+                    ).join('');
+                bar.insertBefore(tagsEl, bar.firstChild);
+            }
+
+            document.getElementById('logout-btn').addEventListener('click', function(){
+                sessionStorage.removeItem('bookai_user');
+                window.location.href = 'landing.html';
+            });
+        })();
+    </script>
+
+    <div class="background-decor blob-1"></div>
+    <div class="background-decor blob-2"></div>
+
+    <div class="container">
+        <header>
+            <h1>Discover Your Next Read</h1>
+            <p>Our NLP-powered engine finds the perfect book based on descriptions and sentiment.</p>
+        </header>
+
+        <main>
+
+            <!-- ── Search Box ────────────────────────────────────────── -->
+            <div class="search-box">
+                <div class="input-group">
+                    <label for="book-name">Book Title</label>
+                    <input type="text" id="book-name" placeholder="e.g. Harry Potter" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="num-recs">Recommendations</label>
+                    <input type="number" id="num-recs" value="5" min="1" max="20" required>
+                </div>
+
+                <button id="search-btn">
+                    <span>Get Recommendations</span>
+                    <div class="loader" id="loader" style="display: none;"></div>
+                </button>
+            </div>
+
+            <div id="error-message" class="error-message hidden">
+                <!-- Error text will appear here -->
+            </div>
+
+            <div class="results-section hidden" id="results-section">
+                <h2>Top Recommendations</h2>
+                <div class="cards-grid" id="cards-grid">
+                    <!-- Cards will be injected dynamically -->
+                </div>
+            </div>
+
+            <div class="section-divider" id="section-divider"></div>
+
+            <!-- ── Personalised Genre Recommendations ────────────────── -->
+            <div class="personal-section hidden" id="personal-section">
+                <div class="personal-header">
+                    <div>
+                        <h2 class="personal-title">✨ Recommended For You</h2>
+                        <p class="personal-subtitle" id="personal-subtitle"></p>
+                    </div>
+                    <button class="refresh-btn" id="refresh-personal" title="Refresh recommendations">↺ Refresh</button>
+                </div>
+                <div class="personal-loader" id="personal-loader">
+                    <div class="loader-spinner"></div>
+                    <span>Fetching your personalised picks…</span>
+                </div>
+                <div class="cards-grid" id="personal-grid"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

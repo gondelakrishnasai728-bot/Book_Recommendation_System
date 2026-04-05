@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookAI — Intelligent Book Recommendations</title>
+    <meta name="description" content="Discover your next favourite book with NLP-powered recommendations. Sign up for free and explore 10,000+ books." />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+<!-- ── Ambient Blobs ───────────────────────────────────────────────────── -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- ── Navbar ─────────────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="#" class="logo">
+            <span class="logo-icon">📚</span>
+            <span>Book<span class="logo-accent">AI</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#tech">Tech Stack</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-ghost" id="open-signin">Sign In</button>
+            <button class="btn-primary" id="open-signup">Get Started →</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────────────────── -->
+<section class="hero">
+    <div class="hero-badge">✨ NLP-Powered • Open Source • Free</div>
+    <h1 class="hero-title">
+        Discover Books<br/>
+        <span class="gradient-text">Made For You</span>
+    </h1>
+    <p class="hero-subtitle">
+        BookAI uses Natural Language Processing, TF-IDF vectorisation and
+        cosine similarity to recommend books based on what you love — not just what's popular.
+    </p>
+    <div class="hero-cta">
+        <button class="btn-primary btn-lg" id="hero-signup">Start Exploring Free →</button>
+        <a href="#how-it-works" class="btn-ghost btn-lg">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+        <div class="stat"><span class="stat-num">10,000+</span><span class="stat-label">Books</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">TF-IDF</span><span class="stat-label">NLP Engine</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free</span></div>
+    </div>
+</section>
+
+<!-- ── Features ───────────────────────────────────────────────────────── -->
+<section class="section" id="features">
+    <div class="section-inner">
+        <p class="section-tag">Features 🚀</p>
+        <h2 class="section-title">Everything You Need for Better Book Discovery</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>Book-Based Recommendations</h3>
+                <p>Just type a book you love. Our engine finds the most similar titles from thousands of options instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>NLP Text Preprocessing</h3>
+                <p>Descriptions are cleaned and normalized using tokenization, stopword removal, and lemmatization.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>TF-IDF Feature Extraction</h3>
+                <p>Converts book descriptions into intelligent numerical vectors that capture the context of language.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📐</div>
+                <h3>Cosine Similarity Matching</h3>
+                <p>Mathematically accurate book comparisons using high-dimensional vector space modelling.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">😊</div>
+                <h3>Sentiment Analysis</h3>
+                <p>TextBlob polarity scoring adds an emotional dimension to rankings, boosting highly positive books.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔢</div>
+                <h3>Dynamic Top-N Results</h3>
+                <p>Choose exactly how many recommendations you want. Fully customisable to your reading pace.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── How It Works ───────────────────────────────────────────────────── -->
+<section class="section section-alt" id="how-it-works">
+    <div class="section-inner">
+        <p class="section-tag">How It Works ⚙️</p>
+        <h2 class="section-title">From Book Name to Perfect Match in Seconds</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                    <h3>Enter a Book Name</h3>
+                    <p>Type any book title from the Goodreads dataset. Partial matches work too.</p>
+                </div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                    <h3>NLP Pipeline Runs</h3>
+                    <p>Text is preprocessed: lowercased, punctuation stripped, stopwords removed, and lemmatized.</p>
+                </div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                    <h3>TF-IDF Vectors Computed</h3>
+                    <p>Descriptions are converted to numerical feature vectors using a pre-trained TF-IDF model.</p>
+                </div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-num">04</div>
+                <div class="step-content">
+                    <h3>Similarity Ranked & Returned</h3>
+                    <p>Books are ranked by combined similarity + sentiment score and displayed as rich cards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Tech Stack ─────────────────────────────────────────────────────── -->
+<section class="section" id="tech">
+    <div class="section-inner">
+        <p class="section-tag">Tech Stack 🛠️</p>
+        <h2 class="section-title">Built with Modern, Powerful Tools</h2>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <span class="tech-emoji">🐍</span>
+                <span class="tech-name">Python & Flask</span>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">📝</span>
+                <span class="tech-name">NLTK</span>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">🤖</span>
+                <span class="tech-name">Scikit-learn</span>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">😊</span>
+                <span class="tech-name">TextBlob</span>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">🗃️</span>
+                <span class="tech-name">Pandas</span>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">🌐</span>
+                <span class="tech-name">HTML / CSS / JS</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CTA Banner ─────────────────────────────────────────────────────── -->
+<section class="cta-banner">
+    <div class="section-inner cta-inner">
+        <h2>Ready to find your next favourite book?</h2>
+        <p>Sign up for free and get personalised recommendations instantly.</p>
+        <button class="btn-primary btn-lg" id="cta-signup">Create Free Account →</button>
+    </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────── -->
+<footer class="footer">
+    <div class="section-inner footer-inner">
+        <div class="footer-logo">
+            <span class="logo-icon">📚</span>
+            Book<span class="logo-accent">AI</span>
+        </div>
+        <p class="footer-copy">
+            Built with ❤️ by <strong>Krishna Sai &amp; Team</strong> &mdash; NLP Book Recommendation System
+        </p>
+    </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--  SIGN IN MODAL                                                     -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="signin-overlay">
+    <div class="modal" id="signin-modal" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+        <button class="modal-close" id="close-signin" aria-label="Close">✕</button>
+        <div class="modal-logo">📚 Book<span class="logo-accent">AI</span></div>
+        <h2 class="modal-title" id="signin-title">Welcome Back</h2>
+        <p class="modal-sub">Sign in to access your recommendations</p>
+
+        <div id="signin-error" class="form-error hidden"></div>
+
+        <form id="signin-form" novalidate>
+            <div class="form-group">
+                <label for="signin-email">Email</label>
+                <input type="email" id="signin-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+                <label for="signin-password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="signin-password" placeholder="••••••••" autocomplete="current-password" required />
+                    <button type="button" class="toggle-pw" data-target="signin-password">👁</button>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full" id="signin-submit">Sign In</button>
+        </form>
+
+        <p class="modal-switch">Don't have an account?
+            <button class="link-btn" id="switch-to-signup">Sign Up</button>
+        </p>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--  SIGN UP MODAL                                                     -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="signup-overlay">
+    <div class="modal" id="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+        <button class="modal-close" id="close-signup" aria-label="Close">✕</button>
+        <div class="modal-logo">📚 Book<span class="logo-accent">AI</span></div>
+        <h2 class="modal-title" id="signup-title">Create Account</h2>
+        <p class="modal-sub">Join free and discover books made for you</p>
+
+        <div id="signup-error" class="form-error hidden"></div>
+
+        <form id="signup-form" novalidate>
+            <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" placeholder="Krishna Sai" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="signup-password" placeholder="Min. 6 characters" autocomplete="new-password" required />
+                    <button type="button" class="toggle-pw" data-target="signup-password">👁</button>
+                </div>
+                <div class="pw-strength" id="pw-strength"></div>
+            </div>
+            <button type="submit" class="btn-primary btn-full" id="signup-submit">Create Account</button>
+        </form>
+
+        <p class="modal-switch">Already have an account?
+            <button class="link-btn" id="switch-to-signin">Sign In</button>
+        </p>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--  GENRE PREFERENCES MODAL (shown once after first sign-up)          -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="genre-overlay">
+    <div class="modal modal-wide" id="genre-modal" role="dialog" aria-modal="true" aria-labelledby="genre-title">
+        <!-- No close button — user must complete this step -->
+        <div class="modal-logo">📚 Book<span class="logo-accent">AI</span></div>
+        <h2 class="modal-title" id="genre-title">What do you love to read?</h2>
+        <p class="modal-sub">Pick at least <strong>3 genres</strong> to personalise your recommendations.</p>
+
+        <div class="genre-grid" id="genre-grid">
+            <!-- Dynamically rendered by JS -->
+        </div>
+
+        <div class="genre-footer">
+            <span class="genre-count" id="genre-count">0 selected</span>
+            <button class="btn-primary" id="genre-save-btn" disabled>Save &amp; Explore →</button>
+        </div>
+    </div>
+</div>
+
+<script src="landing.js"></script>
+</body>
+</html>

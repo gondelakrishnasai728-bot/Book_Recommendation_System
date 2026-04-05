@@ -1,0 +1,7 @@
+Flask
+flask-cors
+pandas
+openpyxl
+scikit-learn
+nltk
+textblob
